@@ -1,0 +1,99 @@
+{
+  "run_at_utc": "2026-12-14T20:28:07.061563+00:00",
+  "sources": [
+    {
+      "source": "nsw_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv",
+      "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+      "retrieved_at_utc": "2026-12-14T14:23:22.099319+00:00",
+      "rows": 445,
+      "treated": 185,
+      "duplicate_numeric_rows_retained": 15
+    },
+    {
+      "source": "DAAG::psid1",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/cc03c29690889dbe83089f5206e2422db8c3f71f/csv/DAAG/psid1.csv",
+      "documentation_url": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/psid1.html",
+      "original_study_data_page": "https://users.nber.org/~rdehejia/nswdata.html",
+      "sha256": "e66261aba97aec4bb67950efb4af49f9cd31444beeaab9a5c5150f69c19770f3",
+      "retrieved_at_utc": "2026-12-14T20:27:32.697242+00:00",
+      "rows": 2490,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 154,
+      "aliases": {
+        "trt": "treat",
+        "nodeg": "nodegree"
+      }
+    }
+  ],
+  "previous_cps_estimates": "reports/causal_ml/estimates.csv",
+  "estimand": "ATT for NSW trainees",
+  "config": {
+    "outcome": "re78",
+    "covariates": [
+      "age",
+      "educ",
+      "black",
+      "hisp",
+      "marr",
+      "nodegree",
+      "re74",
+      "re75"
+    ],
+    "n_splits": 5,
+    "seeds": [
+      20261214,
+      20261215,
+      20261216
+    ],
+    "primary_seed": 20261214,
+    "learners": [
+      "ridge_logit",
+      "boosting"
+    ],
+    "ridge_alpha": 10.0,
+    "logistic_C": 1.0,
+    "boosting_max_iter": 150,
+    "boosting_max_leaf_nodes": 7,
+    "boosting_min_samples_leaf": 30,
+    "boosting_learning_rate": 0.05,
+    "boosting_l2_regularization": 10.0,
+    "propensity_upper_caps": [
+      0.95,
+      0.99
+    ],
+    "selection_policy": "Fixed before inspecting results; all learners and split seeds reported. No hyperparameter search."
+  },
+  "control_removals": [
+    1,
+    5,
+    10
+  ],
+  "odds_caps": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "python": "3.9.6",
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "input_sha256": {
+    "benchmark.py": "6f16ef241aea04a75ed53cbd472b8c1f8f71eaa7f920e56820ac2f21ed3bec43",
+    "run_psid.py": "8d9f0f313bed2e5c9db56b9e07db03fc5f646395b05c26bc04cc29b12dad6fc8",
+    "run_causal_ml.py": "06604bcac5eb7dba3c0e09c4596bbb47d8e59e10c5329825b2563828268ec3e9",
+    "labor_causal_ml/estimators.py": "afd8d3944ba71a2d3bd4be143da95bba14b7ef61883120efd250b5052adf699f",
+    "labor_causal_ml/data.py": "d00e11f00d254d7f6186ea2bbd370f1ce5c55e117736ee3335b7f692e0d08316",
+    "labor_causal_ml/psid_data.py": "781a66ec00b16a13051d280a60388916fe6faf783b89acc10dfdd94315248baf",
+    "labor_causal_ml/psid_report.py": "de95b6adae4d97d5a824859ab96d5108d2e1a164e53b1d81e4e838782fd74b53",
+    "configs/causal_ml.json": "231773b27be094634172225024603344ba3026ef8f9b8d23111747f50605d250",
+    "configs/reliability.json": "5baf7eb031d9040a88b727c0d3926014e738ebdc16e9b33227c1fec09048380e",
+    "reports/causal_ml/estimates.csv": "1c368f73ac40588c07c7c3eac4d0a1c7c9a3f5695816de1d3a4b1e6006c84a6c",
+    "reports/causal_ml/manifest.json": "d53d877151bd048472f7db881764bfb37816333221246daf4e41058089587c55",
+    "reports/causal_ml/diagnostics.csv": "c90ffc2f5febb477a5c510ac64146baf024f59159657f2641c503a703cc51ecd"
+  }
+}

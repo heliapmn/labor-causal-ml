@@ -1,0 +1,20 @@
+learner,method,seed,estimate,standard_error,ci95_low,ci95_high,interval_method
+none,Raw observational difference,20261214,-15204.77749623189,657.0763130455081,-16492.623404895454,-13916.93158756833,unpooled standard error; asymptotic normal 95% interval
+ridge_logit,DR ATT,20261214,2209.0801393869224,920.7393477034188,404.4641787393193,4013.6961000345254,"centered ATT influence function, asymptotic normal 95% interval"
+ridge_logit,Outcome regression ATT,20261214,812.906526038085,,,,
+ridge_logit,Normalized IPW ATT,20261214,1479.5673512708536,,,,
+ridge_logit,DR ATT,20261215,2022.7828396430548,899.2446003624806,260.29580964047886,3785.269869645631,"centered ATT influence function, asymptotic normal 95% interval"
+ridge_logit,Outcome regression ATT,20261215,776.8469443666514,,,,
+ridge_logit,Normalized IPW ATT,20261215,1465.1934488274283,,,,
+ridge_logit,DR ATT,20261216,2033.0436045278386,887.9747116278796,292.6451505548541,3773.442058500823,"centered ATT influence function, asymptotic normal 95% interval"
+ridge_logit,Outcome regression ATT,20261216,808.1145701654639,,,,
+ridge_logit,Normalized IPW ATT,20261216,1338.6366545128403,,,,
+boosting,DR ATT,20261214,2192.1976757544703,1292.417603392716,-340.8942798808248,4725.289631389765,"centered ATT influence function, asymptotic normal 95% interval"
+boosting,Outcome regression ATT,20261214,1272.7540179345685,,,,
+boosting,Normalized IPW ATT,20261214,1721.2441540050895,,,,
+boosting,DR ATT,20261215,1719.9631346116607,814.07683624556,124.40185492205183,3315.5244143012696,"centered ATT influence function, asymptotic normal 95% interval"
+boosting,Outcome regression ATT,20261215,1328.2537268486196,,,,
+boosting,Normalized IPW ATT,20261215,1771.224843859326,,,,
+boosting,DR ATT,20261216,1618.2693735073524,993.2123392988337,-328.39104051913796,3564.9297875338425,"centered ATT influence function, asymptotic normal 95% interval"
+boosting,Outcome regression ATT,20261216,1235.0779724587828,,,,
+boosting,Normalized IPW ATT,20261216,1472.3485224270908,,,,

@@ -6,7 +6,7 @@ A research project on experimental benchmarking, overlap, and the reliability of
 
 ## Status
 
-First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The experimental benchmark and a first cross-fitted, doubly robust ATT analysis using CPS controls are available on GitHub. Read the [causal ML results](reports/causal_ml/report.md) and [method explanation](docs/causal-ml-method.md). An initial reliability study now tests four known-truth simulation scenarios and influential controls; read the [reliability report](reports/reliability/report.md). PSID comparisons, broader simulations, and the full research report remain unfinished.
+First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The experimental benchmark and a first cross-fitted, doubly robust ATT analysis using CPS controls are available on GitHub. Read the [causal ML results](reports/causal_ml/report.md) and [method explanation](docs/causal-ml-method.md). An initial reliability study now tests four known-truth simulation scenarios and influential controls; read the [reliability report](reports/reliability/report.md). We repeated the same analysis with 2,490 PSID controls. Both models estimate a gain of about $2,200, with substantial sensitivity to the most heavily weighted controls. [PSID comparison and uncertainty](reports/psid/report.md).
 
 Read [the benchmark report](reports/benchmark.md) and [the first lesson](docs/first-lesson.md).
 
@@ -37,9 +37,13 @@ python run_causal_ml.py
 
 The analysis downloads a checksum-verified CPS comparison sample and generates the [report and figures](reports/causal_ml/report.md), machine-readable estimates, diagnostics, sensitivity results, a fold audit, and a run manifest. It uses five folds, two fixed learner pairs, and three prespecified seeds. The primary effect target is the ATT, not a constant treatment coefficient or DiD.
 
-The 20 tests include exact double-robustness examples, influence-function checks, detection of training-row leakage, invalid-input rejection, and recovery of a known simulated effect. These are implementation checks, not a full simulation study of statistical performance. Individual predictions and raw data stay local under `data/` and are excluded from Git.
+The tests include exact double-robustness examples, influence-function checks, detection of training-row leakage, invalid-input rejection, and recovery of a known simulated effect. These are implementation checks, not a full simulation study of statistical performance. Individual predictions and raw data stay local under `data/` and are excluded from Git.
 
 To view this update in GitHub Desktop, choose **Fetch origin**, then **Pull origin** if offered. The report can be read directly on GitHub without running Python.
+
+## Compare the CPS and PSID estimates
+
+In the same Python environment, run `python run_psid.py` from the repository root. The command obtains the full PSID1 comparison sample, verifies its checksum and reruns the CPS specification with the same trainees. Open the [comparison report](reports/psid/report.md) for all three groups or the [primary estimates table](reports/psid/comparison.csv) for the numerical results.
 
 ## Test reliability
 
