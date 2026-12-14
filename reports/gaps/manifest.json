@@ -1,0 +1,161 @@
+{
+  "run_at_utc": "2026-12-14T20:47:22.876736+00:00",
+  "target": "differences between estimates of the NSW trainee ATT",
+  "primary_seed": 20261214,
+  "model_config": {
+    "outcome": "re78",
+    "covariates": [
+      "age",
+      "educ",
+      "black",
+      "hisp",
+      "marr",
+      "nodegree",
+      "re74",
+      "re75"
+    ],
+    "n_splits": 5,
+    "seeds": [
+      20261214,
+      20261215,
+      20261216
+    ],
+    "primary_seed": 20261214,
+    "learners": [
+      "ridge_logit",
+      "boosting"
+    ],
+    "ridge_alpha": 10.0,
+    "logistic_C": 1.0,
+    "boosting_max_iter": 150,
+    "boosting_max_leaf_nodes": 7,
+    "boosting_min_samples_leaf": 30,
+    "boosting_learning_rate": 0.05,
+    "boosting_l2_regularization": 10.0,
+    "propensity_upper_caps": [
+      0.95,
+      0.99
+    ],
+    "selection_policy": "Fixed before inspecting results; all learners and split seeds reported. No hyperparameter search."
+  },
+  "sources": [
+    {
+      "source": "nsw_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv",
+      "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+      "retrieved_at_utc": "2026-12-14T14:23:22.099319+00:00",
+      "rows": 445,
+      "treated": 185,
+      "duplicate_numeric_rows_retained": 15
+    },
+    {
+      "source": "cps_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/cps_mixtape.csv",
+      "sha256": "e357e728bfefa729ff880377aca072aa01563a4b412d956dcf70f2539446cdf5",
+      "retrieved_at_utc": "2026-12-14T19:48:57.334499+00:00",
+      "rows": 15992,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 1716
+    },
+    {
+      "source": "DAAG::psid1",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/cc03c29690889dbe83089f5206e2422db8c3f71f/csv/DAAG/psid1.csv",
+      "documentation_url": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/psid1.html",
+      "original_study_data_page": "https://users.nber.org/~rdehejia/nswdata.html",
+      "sha256": "e66261aba97aec4bb67950efb4af49f9cd31444beeaab9a5c5150f69c19770f3",
+      "retrieved_at_utc": "2026-12-14T20:27:32.697242+00:00",
+      "rows": 2490,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 154,
+      "aliases": {
+        "trt": "treat",
+        "nodeg": "nodegree"
+      }
+    }
+  ],
+  "split_policy": "Primary prespecified split for inference; other splits are descriptive sensitivity checks. Familywise adjustment is across six contrasts within each split.",
+  "inference_by_split": {
+    "20261214": {
+      "method": "source-stratified Gaussian influence-function multiplier",
+      "multiplier_seed": 20261214,
+      "multiplier_draws": 100000,
+      "alpha": 0.05,
+      "joint_max_t_critical": 2.5155909199799016,
+      "contrasts_in_family": 6,
+      "studentized_contrasts": 6,
+      "source_counts": {
+        "NSW trainees": 185,
+        "NSW controls": 260,
+        "CPS1": 15992,
+        "PSID1": 2490
+      },
+      "global_max_test_p_value": 0.5641643583564164
+    },
+    "20261215": {
+      "method": "source-stratified Gaussian influence-function multiplier",
+      "multiplier_seed": 20261214,
+      "multiplier_draws": 100000,
+      "alpha": 0.05,
+      "joint_max_t_critical": 2.5239161156635848,
+      "contrasts_in_family": 6,
+      "studentized_contrasts": 6,
+      "source_counts": {
+        "NSW trainees": 185,
+        "NSW controls": 260,
+        "CPS1": 15992,
+        "PSID1": 2490
+      },
+      "global_max_test_p_value": 0.6499235007649924
+    },
+    "20261216": {
+      "method": "source-stratified Gaussian influence-function multiplier",
+      "multiplier_seed": 20261214,
+      "multiplier_draws": 100000,
+      "alpha": 0.05,
+      "joint_max_t_critical": 2.522141554370708,
+      "contrasts_in_family": 6,
+      "studentized_contrasts": 6,
+      "source_counts": {
+        "NSW trainees": 185,
+        "NSW controls": 260,
+        "CPS1": 15992,
+        "PSID1": 2490
+      },
+      "global_max_test_p_value": 0.6731832681673183
+    }
+  },
+  "multiplier_seed": 20261214,
+  "draws": 100000,
+  "alpha": 0.05,
+  "reproduction_tolerance_dollars": 1e-05,
+  "max_abs_reproduction_difference_dollars": 2.2737367544323206e-13,
+  "arm_counts": {
+    "NSW_trainees": 185,
+    "NSW_controls": 260,
+    "CPS1": 15992,
+    "PSID1": 2490
+  },
+  "python": "3.9.6",
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "input_sha256": {
+    "run_gap_inference.py": "cf71c86d072e7f00de522022a5a0909dab8a81309afaa6f4553ebce09d2915de",
+    "run_causal_ml.py": "06604bcac5eb7dba3c0e09c4596bbb47d8e59e10c5329825b2563828268ec3e9",
+    "labor_causal_ml/data.py": "d00e11f00d254d7f6186ea2bbd370f1ce5c55e117736ee3335b7f692e0d08316",
+    "labor_causal_ml/estimators.py": "afd8d3944ba71a2d3bd4be143da95bba14b7ef61883120efd250b5052adf699f",
+    "labor_causal_ml/psid_data.py": "781a66ec00b16a13051d280a60388916fe6faf783b89acc10dfdd94315248baf",
+    "labor_causal_ml/gap_inference.py": "78e3f61eeb2c15ce5cc17c8a5ca50540fc9e40f6d1cdd2848df423b9dc121e3c",
+    "labor_causal_ml/gap_report.py": "9af34579efa697a5d9719bbe908cfcfbc0fea6a248d957ce27c670bb9da61b9f",
+    "configs/causal_ml.json": "231773b27be094634172225024603344ba3026ef8f9b8d23111747f50605d250",
+    "reports/benchmark.json": "f7fe8dfaf11a96391d8864d6eb790c3a19e7aebcdc2d13878fb82c4ab3934f20",
+    "reports/causal_ml/manifest.json": "d53d877151bd048472f7db881764bfb37816333221246daf4e41058089587c55",
+    "reports/psid/manifest.json": "48324272a5f4ff9bacc4277e68dad42722a88e36bdb206d90610fd341cc1fdf6",
+    "reports/causal_ml/estimates.csv": "1c368f73ac40588c07c7c3eac4d0a1c7c9a3f5695816de1d3a4b1e6006c84a6c",
+    "reports/psid/estimates.csv": "fe281351bedb591315e5fc1c16361f2e9ea6d2ee9a9810ae2d712220962b50b6"
+  }
+}

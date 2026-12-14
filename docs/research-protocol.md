@@ -71,7 +71,7 @@ Save machine-readable tables and run manifests alongside figures. Include a shor
 4. Research report, figures, documentation, and tested installation.
 5. GitHub publication to the user's selected repository.
 
-Publish only completed, reproducible claims. As of 14 December 2026, the initial experimental contrast and data checks are implemented using a documented mirrored dataset. See `reports/benchmark.md`. A first CPS comparison now implements cross-fitted DR ATT with two learner pairs, three splits, weight diagnostics, and cap sensitivities. The exact settings were fixed in `configs/causal_ml.json` before the empirical run. See `reports/causal_ml/report.md`. Original-source row-level verification, deeper assignment/compliance review, PSID analysis, formal benchmark-gap inference, and the larger simulation study remain open. The included simulated recovery test is an implementation check, not the planned research simulation study.
+The [experimental benchmark](../reports/benchmark.md) uses a documented mirrored dataset. The [first CPS comparison](../reports/causal_ml/report.md) uses cross-fitted DR ATT with two learner pairs, three splits, weight diagnostics and cap sensitivities. We fixed the settings in `configs/causal_ml.json` before the empirical run. The extensions below cover the initial simulation study, PSID analysis and formal tests of the differences. Original-source row-level verification, deeper assignment and compliance review, and simulations varying sample size and treatment-effect heterogeneity remain open.
 
 
 ## Reliability extension (14 December 2026)
@@ -83,3 +83,11 @@ Empirical removals of 1, 5 and 10 heavily weighted controls and odds caps of 1, 
 ## Full PSID1 comparison
 
 We repeated the CPS analysis with the 2,490 untreated people in PSID1 and the same 185 NSW trainees. The model settings, split seeds, outcome, baseline features and target are shared with the earlier analysis. Refit-by-deletion and capped-weight checks follow the choices documented for CPS. Estimates for the two surveys share the treated sample. The comparison of their magnitudes is descriptive. [PSID report](../reports/psid/report.md)
+
+## Paired tests across the three sources
+
+We specified this extension after seeing the point estimates and influence diagnostics. For each of the two published learners we test CPS minus experiment, PSID minus experiment, and PSID minus CPS. The original primary split supplies the main results. We repeat the calculations on the other two original splits to show sensitivity to fold assignment.
+
+We align observations across estimates and center their influence contributions within each of the four source groups, keeping group counts fixed. We use 100,000 Gaussian draws and the largest absolute standardized gap to test the joint null of six zero differences. The same procedure gives two-sided family-wise adjusted p-values and simultaneous 95% intervals. The missing household and survey-design information limits inference to the stated independent-row sampling model. [Paired gap report](../reports/gaps/report.md)
+
+As a sensitivity check, we jointly resample trainees across estimates, independently resample each control group, and refit both learners for each survey. We keep all copies of the same original row in its assigned fold. We report the middle 95% of the resulting gaps for each comparison. Interpreting a discrepancy as causal bias would require stronger assumptions about the benchmark, selection, and overlap. [Full-refit report](../reports/gaps/refits/report.md)

@@ -45,6 +45,12 @@ To view this update in GitHub Desktop, choose **Fetch origin**, then **Pull orig
 
 In the same Python environment, run `python run_psid.py` from the repository root. The command obtains the full PSID1 comparison sample, verifies its checksum and reruns the CPS specification with the same trainees. Open the [comparison report](reports/psid/report.md) for all three groups or the [primary estimates table](reports/psid/comparison.csv) for the numerical results.
 
+### Can sampling variation explain the gaps?
+
+The largest observed gap was $932. The regularized regression estimated a larger training gain with PSID controls than with CPS controls. Its simultaneous 95% interval runs from −$926 to +$2,790, so even the direction is uncertain. A joint test using the same 185 trainees across estimates found all six gaps compatible with sampling variation (p = 0.564). [Results and interval plot](reports/gaps/report.md)
+
+Run `python run_gap_inference.py` to reproduce the paired tests and `python run_gap_refits.py` to see how much the gaps move when the people are resampled and the models retrained. [Full-refit results](reports/gaps/refits/report.md)
+
 ## Test reliability
 
 With the same environment activated:

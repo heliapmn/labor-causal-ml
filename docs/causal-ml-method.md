@@ -4,12 +4,12 @@
 
 Among NSW training participants, what was the average effect of training on 1978 earnings? This is the **average treatment effect on the treated (ATT)**.
 
-The first milestone compared participants with experimental controls. This milestone uses the same participants but substitutes CPS observational controls. Those people can differ substantially from the participants before treatment.
+The experimental benchmark compares trainees with randomized controls. We also compare the same 185 trainees with two observational groups, CPS and PSID, in separate analyses. People in those surveys can differ substantially from the trainees before treatment.
 
 ## Two helper models
 
 1. The outcome model learns expected earnings without training, using controls only.
-2. The propensity model learns membership in the NSW-treated versus CPS-control sample, using both groups.
+2. The propensity model uses both groups to estimate how likely a given baseline profile is to come from the trainees in that combined sample.
 
 Both use eight baseline variables: age, education, Black and Hispanic indicators as coded in the historical data, marital status, no-degree status, and 1974/1975 earnings. Neither uses the outcome as a feature. Dataset labels and row identifiers are excluded. Historical covariates are used for retrospective adjustment; this is not a system for allocating training to individuals.
 
@@ -64,9 +64,11 @@ The primary seed is 20261214. Seeds 20261215 and 20261216 show sensitivity to sp
 
 The main estimator performs no clipping. Caps are a separate sensitivity exercise that can introduce bias; they do not create missing comparable people. Baseline balance and predictive performance cannot prove that all confounding has been removed.
 
-## What the result does not establish
+## Comparing the three sources
 
-The benchmark and observational estimates share treated participants. Their errors are correlated, so separate confidence intervals are not a test of their difference. We do not report gap significance or equate benchmark discrepancy with known bias. Formal gap inference, PSID comparisons, and the large simulation study remain future work.
+Every estimate starts with the same average observed earnings for trainees. When we subtract two estimates, that average cancels exactly. The gap tells us how much the two methods disagree about what those trainees would have earned without training. Trainee characteristics still matter because the models use them to predict those missing earnings.
+
+For each learner we calculate CPS minus experiment, PSID minus experiment, and PSID minus CPS. The paired test keeps each person's contributions together wherever they are used. It accounts for examining all six differences at once. We also resample people and refit the models to see how sensitive the gaps are to the people selected. [Paired comparisons](../reports/gaps/report.md) · [Refit sensitivity](../reports/gaps/refits/report.md)
 
 We assume the recorded variables are sufficient to make untreated earnings comparable across sample sources and that controls cover the treated population's relevant covariate support. Selection on unobserved motivation or other missing factors can invalidate the causal interpretation. Random assignment, compliance, and historical subset construction require further literature review before strong claims about the application.
 
