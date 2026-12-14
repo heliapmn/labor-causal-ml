@@ -7,3 +7,4 @@ data/raw/
 data/processed/
 results/
 .cache/
+reports/reliability_pilot/

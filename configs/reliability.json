@@ -1,0 +1,11 @@
+{
+  "replications": 100,
+  "sample_size": 1000,
+  "true_att": 2.0,
+  "base_seed": 202612140,
+  "scenarios": ["linear", "nonlinear", "weak_overlap", "hidden_confounding"],
+  "learners": ["ridge_logit", "boosting"],
+  "control_removals": [1, 5, 10],
+  "odds_caps": [1.0, 2.0, 5.0],
+  "design_note": "Diagnostic simulation fixed before these reliability results. 100 replications give about 2.2 percentage points Monte Carlo SE at 95% coverage. Empirical perturbations are exploratory, informed by previously observed weight concentration."
+}

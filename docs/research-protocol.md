@@ -72,3 +72,10 @@ Save machine-readable tables and run manifests alongside figures. Include a shor
 5. GitHub publication to the user's selected repository.
 
 Publish only completed, reproducible claims. As of 14 December 2026, the initial experimental contrast and data checks are implemented using a documented mirrored dataset. See `reports/benchmark.md`. A first CPS comparison now implements cross-fitted DR ATT with two learner pairs, three splits, weight diagnostics, and cap sensitivities. The exact settings were fixed in `configs/causal_ml.json` before the empirical run. See `reports/causal_ml/report.md`. Original-source row-level verification, deeper assignment/compliance review, PSID analysis, formal benchmark-gap inference, and the larger simulation study remain open. The included simulated recovery test is an implementation check, not the planned research simulation study.
+
+
+## Reliability extension (14 December 2026)
+
+The first diagnostic simulation uses 100 replications per design, n=1,000, a constant true ATT of 2, four data-generating processes, and the two existing learner pairs with unchanged tuning and five folds. Settings are in `configs/reliability.json` and were fixed before this reliability run. A two-replication pilot checked runtime only and did not lead to tuning changes. The simulation tests linear and nonlinear relationships, weak overlap, and hidden confounding. Failures are retained and reported. This replaces the earlier simulation-only unit check with an initial research diagnostic, but does not complete the broader design varying sample size and heterogeneous effects.
+
+Empirical removals of 1, 5 and 10 heavily weighted controls and odds caps of 1, 2 and 5 are exploratory analyses motivated by previously observed concentration. They are not prospectively registered evidence. Removal refits the models and changes fold allocation. No hypothesis test of benchmark agreement is claimed. See `reports/reliability/report.md`.

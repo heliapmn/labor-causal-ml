@@ -6,7 +6,7 @@ A research project on experimental benchmarking, overlap, and the reliability of
 
 ## Status
 
-First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The experimental benchmark and a first cross-fitted, doubly robust ATT analysis using CPS controls are available on GitHub. Read the [causal ML results](reports/causal_ml/report.md) and [method explanation](docs/causal-ml-method.md). PSID comparisons, a large simulation study, and the full research report remain unfinished.
+First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The experimental benchmark and a first cross-fitted, doubly robust ATT analysis using CPS controls are available on GitHub. Read the [causal ML results](reports/causal_ml/report.md) and [method explanation](docs/causal-ml-method.md). An initial reliability study now tests four known-truth simulation scenarios and influential controls; read the [reliability report](reports/reliability/report.md). PSID comparisons, broader simulations, and the full research report remain unfinished.
 
 Read [the benchmark report](reports/benchmark.md) and [the first lesson](docs/first-lesson.md).
 
@@ -37,9 +37,21 @@ python run_causal_ml.py
 
 The analysis downloads a checksum-verified CPS comparison sample and generates the [report and figures](reports/causal_ml/report.md), machine-readable estimates, diagnostics, sensitivity results, a fold audit, and a run manifest. It uses five folds, two fixed learner pairs, and three prespecified seeds. The primary effect target is the ATT, not a constant treatment coefficient or DiD.
 
-The 14 tests include exact double-robustness examples, influence-function checks, detection of training-row leakage, invalid-input rejection, and recovery of a known simulated effect. These are implementation checks, not a full simulation study of statistical performance. Individual predictions and raw data stay local under `data/` and are excluded from Git.
+The 20 tests include exact double-robustness examples, influence-function checks, detection of training-row leakage, invalid-input rejection, and recovery of a known simulated effect. These are implementation checks, not a full simulation study of statistical performance. Individual predictions and raw data stay local under `data/` and are excluded from Git.
 
 To view this update in GitHub Desktop, choose **Fetch origin**, then **Pull origin** if offered. The report can be read directly on GitHub without running Python.
+
+## Test reliability
+
+With the same environment activated:
+
+```bash
+python run_reliability.py
+```
+
+This runs 100 simulated datasets per scenario (four scenarios, two learners, 800 fitted estimates) and refits the historical analysis after removing highly weighted controls. It also examines stronger weight caps. Read the [reliability report](reports/reliability/report.md) for bias, RMSE, confidence-interval coverage, failures, Monte Carlo precision, and limitations. The true simulated effect is 2 synthetic units, not dollars. These simulations are diagnostic and do not establish the causal validity of the historical application.
+
+Use `python run_reliability.py --pilot` for a separate two-replication runtime check. The pilot is not published as research evidence. All simulation settings were fixed before this reliability run; empirical stress-test choices are explicitly exploratory because they respond to the previously observed weight concentration.
 
 ## Research question
 

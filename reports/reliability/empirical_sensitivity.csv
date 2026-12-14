@@ -1,0 +1,15 @@
+learner,check,setting,estimate,change_from_original,controls_changed
+ridge_logit,original,0.0,1276.8168797233377,0.0,0
+ridge_logit,remove_top_controls_and_refit,1.0,1272.599659135949,-4.217220587388738,1
+ridge_logit,remove_top_controls_and_refit,5.0,1246.4794033953788,-30.33747632795894,5
+ridge_logit,remove_top_controls_and_refit,10.0,1301.718970276654,24.902090553316384,10
+ridge_logit,cap_control_odds_no_refit,1.0,1276.8168797233377,0.0,0
+ridge_logit,cap_control_odds_no_refit,2.0,1276.8168797233377,0.0,0
+ridge_logit,cap_control_odds_no_refit,5.0,1276.8168797233377,0.0,0
+boosting,original,0.0,1796.6335257973963,0.0,0
+boosting,remove_top_controls_and_refit,1.0,2156.1535633638377,359.5200375664415,1
+boosting,remove_top_controls_and_refit,5.0,1253.1132027136828,-543.5203230837135,5
+boosting,remove_top_controls_and_refit,10.0,1446.1517892955228,-350.48173650187346,10
+boosting,cap_control_odds_no_refit,1.0,1519.6384333701585,-276.99509242723775,34
+boosting,cap_control_odds_no_refit,2.0,1599.2076173065295,-197.42590849086673,10
+boosting,cap_control_odds_no_refit,5.0,1778.545888460282,-18.0876373371143,3
