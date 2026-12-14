@@ -4,11 +4,13 @@
 
 A research project on experimental benchmarking, overlap, and the reliability of causal machine learning in labor economics.
 
-## Status
+## Research report
 
-First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The experimental benchmark and a first cross-fitted, doubly robust ATT analysis using CPS controls are available on GitHub. Read the [causal ML results](reports/causal_ml/report.md) and [method explanation](docs/causal-ml-method.md). An initial reliability study now tests four known-truth simulation scenarios and influential controls; read the [reliability report](reports/reliability/report.md). We repeated the same analysis with 2,490 PSID controls. Both models estimate a gain of about $2,200, with substantial sensitivity to the most heavily weighted controls. [PSID comparison and uncertainty](reports/psid/report.md).
+**[Read the research report on GitHub](reports/research/report.md) · [Download the paper as a PDF](https://raw.githubusercontent.com/heliapmn/labor-causal-ml/main/reports/research/report.pdf)**
 
-Read [the benchmark report](reports/benchmark.md) and [the first lesson](docs/first-lesson.md).
+The National Supported Work experiment estimated a **$1,794 average gain in 1978 earnings** for the historical study group. A boosted-tree model using Current Population Survey controls estimated **$1,797**. The two estimates share the same trainees. Their paired 95% interval, adjusted for six comparisons, allows CPS to differ from the experiment by roughly $1,550 in either direction. The experiment supports a positive average gain. The [report](reports/research/report.md) explains how much confidence to place in the dollar amount using the PSID comparison, placebo tests, influential workers, simulations, and a sensitivity analysis for hidden bias. All dollar amounts are in 1982 US dollars.
+
+For a first walkthrough, start with the [experimental benchmark](reports/benchmark.md) and the [plain-language guide to the causal ML method](docs/causal-ml-method.md).
 
 ## Run the first milestone
 
@@ -36,6 +38,8 @@ python run_causal_ml.py
 ```
 
 The analysis downloads a checksum-verified CPS comparison sample and generates the [report and figures](reports/causal_ml/report.md), machine-readable estimates, diagnostics, sensitivity results, a fold audit, and a run manifest. It uses five folds, two fixed learner pairs, and three prespecified seeds. The primary effect target is the ATT, not a constant treatment coefficient or DiD.
+
+To rebuild the research paper after editing its Markdown source, install the optional PDF dependencies in the same environment with `python -m pip install Markdown reportlab 'pypdf>=5'`, then run `python reports/research/build_pdf.py`. The paper and the figure use the published estimates tables.
 
 The tests include exact double-robustness examples, influence-function checks, detection of training-row leakage, invalid-input rejection, and recovery of a known simulated effect. These are implementation checks, not a full simulation study of statistical performance. Individual predictions and raw data stay local under `data/` and are excluded from Git.
 
@@ -81,18 +85,7 @@ Use `python run_reliability.py --pilot` for a separate two-replication runtime c
 
 How sensitive are cross-fitted, doubly robust estimates of job-training effects on earnings to the choice of observational comparison group and the degree of covariate overlap?
 
-The initial application uses the National Supported Work (NSW) experiment and its historical CPS and PSID comparison samples. This is a replication and extension, not a claim of a new method. The distinctive proposed deliverable is a systematic reliability study joining empirical benchmarking with simulations in which causal truth is known.
-
-## Planned deliverables
-
-- A reproducible Python package with data validation and a command-line analysis pipeline.
-- An experimental benchmark and explicitly aligned observational estimands.
-- Conventional and machine-learning estimates with uncertainty and overlap diagnostics.
-- A simulation study separating weak overlap, model misspecification, and unobserved confounding.
-- A research report with methods, results, limitations, and a literature discussion.
-- Clear figures and an accessible walkthrough that explains the economic and statistical choices.
-
-See [the research protocol](docs/research-protocol.md) for the analysis specification and decision gates.
+The study uses the National Supported Work (NSW) experiment and its historical CPS and PSID comparison samples. It extends an established benchmark with paired inference, untreated comparisons, influence checks, simulations with known effects, and sensitivity to unmeasured differences. The [research protocol](docs/research-protocol.md) records the analysis sequence and the timing of exploratory choices.
 
 ## Primary references
 
