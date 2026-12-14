@@ -1,0 +1,74 @@
+# Research protocol
+
+Date: 2 December 2026. Status: prospective working specification; not an external preregistration.
+
+## 1. Scope and contribution
+
+Study the reliability of causal ML for job-training evaluation. The primary contribution sought is an empirical and simulation-based account of when flexible adjustment remains credible, becomes unstable, or fails. Novelty must be assessed against the literature before presenting this as original research.
+
+The historical NSW data provide an accessible initial benchmark. They do not establish effects of current German labor-market programs. A larger or contemporary application is a possible extension after checking access, documentation, and time requirements.
+
+## 2. Data and estimands
+
+Start with the Dehejia–Wahba NSW subset, which includes two years of prior earnings, then join NSW treated observations separately to CPS and PSID comparison samples. Verify source documentation and sample construction before estimating effects. Treat the full LaLonde experimental sample as a separate robustness application because its available covariates differ.
+
+Outcome: 1978 earnings in the source units. Main observational estimand: average treatment effect on the treated (ATT) for the NSW-treated target population. Do not silently substitute the ATE of a mixed NSW/CPS population.
+
+Estimate the experimental treatment-control earnings contrast with uncertainty. Random assignment supports a population treatment-effect interpretation under the documented design; it does not make the finite-sample benchmark an error-free ground truth. Review assignment, compliance, and subset selection before deciding whether the estimate is properly described as an effect of assignment or receipt.
+
+Observational comparisons require consistency, conditional exchangeability, and adequate control support for the treated covariate distribution. These assumptions are substantive and cannot be established by predictive accuracy or covariate balance alone. Account for the shared treated observations when quantifying uncertainty in observational-versus-experimental differences.
+
+## 3. Estimation sequence
+
+1. Audit data: column schema, binary indicators, sample counts, nonfinite values, earnings distributions, and duplicates. Investigate duplicate rows before deciding whether they reflect distinct individuals; do not delete them automatically.
+2. Reproduce descriptive statistics and the experimental contrast.
+3. Estimate transparent comparison methods: unadjusted differences, outcome-regression ATT, and propensity-weighted ATT.
+4. Implement a cross-fitted doubly robust ATT estimator with regularized and tree-based nuisance models. Keep all preprocessing and hyperparameter selection within the training folds. Preserve treatment balance across folds.
+5. Report point estimates, valid standard errors under stated conditions, confidence intervals, and sensitivity to repeated sample splits. Split variability is not a substitute for sampling uncertainty.
+6. Diagnose support using propensity distributions, covariate balance, effective sample sizes, and the largest weights. Report raw and stabilized diagnostics explicitly.
+
+For treatment D, outcome Y, covariates X, propensity e(X), control outcome regression m0(X), and treatment prevalence p, the ATT score is:
+
+    [D * (Y - m0(X)) - (1-D) * e(X)/(1-e(X)) * (Y - m0(X))] / p
+
+The corresponding centered influence function subtracts D * ATT / p. Implementations and inference must be checked against a trusted reference and simulation before empirical use. Avoid treating the uncentered score variance as the correct ATT influence-function variance.
+
+## 4. Robustness and inference
+
+Specify candidate models and primary settings before inspecting benchmark agreement. Report all planned comparison samples, including failures. Do not choose the best-looking sample or seed.
+
+Assess weight truncation and support restriction as sensitivity analyses. Restricting the population changes the estimand; propensity clipping can introduce bias and is not a cure for absent overlap. Label these results separately from the original ATT.
+
+For benchmark-gap inference, jointly resample shared treated observations and the relevant control groups, respecting available assignment or sampling structure. Refit nuisance models in each resample if using bootstrap inference. Check feasibility and finite-sample behavior before selecting a final procedure.
+
+The observational benchmark gap is a discrepancy between two uncertain estimates, not measured estimator bias. Bias and confidence-interval coverage can be evaluated directly only in simulations with known truth.
+
+## 5. Simulation study
+
+Vary overlap strength, outcome nonlinearity, sample size, treatment-effect heterogeneity, and omitted confounding separately. Define population ATT for each design analytically or through an independent, very large Monte Carlo population.
+
+Compare bias, RMSE, confidence-interval coverage, interval width, effective sample size, and numerical failures. Report Monte Carlo standard errors and failure rates rather than silently dropping failed replications. Set the replication count after a runtime pilot, targeting useful precision for coverage estimates.
+
+Include a favorable design to check recovery, a weak-overlap design to test instability, and an unobserved-confounding design demonstrating the limits of adjustment. Flexible ML cannot eliminate bias from unmeasured confounding by itself.
+
+## 6. Optional heterogeneity and policy extension
+
+Consider honest causal forests and capacity-constrained policy learning only after the core study works. The initial experimental sample is small, so individual-level targeting and subgroup rankings may be poorly supported.
+
+Use independent evaluation or nested sample splitting for any learned policy. Compare its out-of-sample value with transparent policies, report uncertainty, and distinguish statistical ranking from operational deployment. Do not claim welfare improvements without defining costs, objectives, and the target population. Historical subgroup effects must not be presented as reliable recommendations for current individuals.
+
+## 7. Engineering and communication
+
+Planned package: data acquisition and validation; nuisance fitting and cross-fitting; ATT estimation and diagnostics; simulation; figure generation. Planned tests: score identities, no train-test leakage, recovery under known designs, and informative rejection of invalid input.
+
+Save machine-readable tables and run manifests alongside figures. Include a short guided notebook for readers with economics training and basic Python. Produce a paper-style report only after verified empirical runs, clearly distinguishing completed findings from proposed extensions.
+
+## 8. Milestones
+
+1. Verified data and reproduced experimental benchmark.
+2. Validated estimation pipeline and observational comparisons.
+3. Simulation evidence and robustness analysis.
+4. Research report, figures, documentation, and tested installation.
+5. GitHub publication to the user's selected repository.
+
+Publish only completed, reproducible claims. As of 14 December 2026, the initial experimental contrast and data checks are implemented using a documented mirrored dataset. See `reports/benchmark.md`. Original-source row-level verification and deeper assignment/compliance review remain open; observational ML and simulations have not started.

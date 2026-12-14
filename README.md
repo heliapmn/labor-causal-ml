@@ -6,7 +6,7 @@ A research project on experimental benchmarking, overlap, and the reliability of
 
 ## Status
 
-First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. Observational estimation, simulations, the full research report, and GitHub publication remain unfinished.
+First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The first milestone is available on GitHub. Observational estimation, simulations, and the full research report remain unfinished.
 
 Read [the benchmark report](reports/benchmark.md) and [the first lesson](docs/first-lesson.md).
 

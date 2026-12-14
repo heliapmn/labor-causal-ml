@@ -1,0 +1,14 @@
+{
+  "source_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv",
+  "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+  "source_mode": "downloaded source",
+  "retrieved_at_utc": "2026-12-14T14:23:22.099319+00:00",
+  "run_at_utc": "2026-12-14T14:23:22.112514+00:00",
+  "python": "3.9.6",
+  "dependencies": "Python standard library only",
+  "code_sha256": "6f16ef241aea04a75ed53cbd472b8c1f8f71eaa7f920e56820ac2f21ed3bec43",
+  "rows": 445,
+  "outcome": "re78",
+  "seed": null,
+  "randomness": "none; deterministic benchmark"
+}

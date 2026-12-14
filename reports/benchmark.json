@@ -1,0 +1,24 @@
+{
+  "estimate": 1794.3423818501024,
+  "standard_error": 670.9965444673317,
+  "ci95_low": 479.21332094330387,
+  "ci95_high": 3109.4714427569006,
+  "interval_method": "unpooled standard error; asymptotic normal 95% interval",
+  "groups": {
+    "0": {
+      "n": 260,
+      "mean": 4554.801120215196,
+      "median": 3138.7955322265625,
+      "sd": 5483.836001448117,
+      "zero_earnings_share": 0.35384615384615387
+    },
+    "1": {
+      "n": 185,
+      "mean": 6349.143502065298,
+      "median": 4232.30908203125,
+      "sd": 7867.402182534705,
+      "zero_earnings_share": 0.24324324324324326
+    }
+  },
+  "duplicate_numeric_rows": 15
+}
