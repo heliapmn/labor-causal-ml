@@ -1,0 +1,146 @@
+{
+  "run_at_utc": "2026-12-14T22:59:28.054596+00:00",
+  "target": "1978 average treatment effect for NSW trainees using the CPS1 comparison sample, in 1982 US dollars.",
+  "samples": {
+    "nsw_trainees": 185,
+    "cps_controls": 15992
+  },
+  "sources": [
+    {
+      "source": "nsw_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv",
+      "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+      "retrieved_at_utc": "2026-12-14T14:23:22.099319+00:00",
+      "rows": 445,
+      "treated": 185,
+      "duplicate_numeric_rows_retained": 15
+    },
+    {
+      "source": "cps_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/cps_mixtape.csv",
+      "sha256": "e357e728bfefa729ff880377aca072aa01563a4b412d956dcf70f2539446cdf5",
+      "retrieved_at_utc": "2026-12-14T19:48:57.334499+00:00",
+      "rows": 15992,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 1716
+    }
+  ],
+  "model_settings": {
+    "outcome": "re78",
+    "covariates": [
+      "age",
+      "educ",
+      "black",
+      "hisp",
+      "marr",
+      "nodegree",
+      "re74",
+      "re75"
+    ],
+    "n_splits": 5,
+    "seeds": [
+      20261214,
+      20261215,
+      20261216
+    ],
+    "primary_seed": 20261214,
+    "learners": [
+      "ridge_logit",
+      "boosting"
+    ],
+    "ridge_alpha": 10.0,
+    "logistic_C": 1.0,
+    "boosting_max_iter": 150,
+    "boosting_max_leaf_nodes": 7,
+    "boosting_min_samples_leaf": 30,
+    "boosting_learning_rate": 0.05,
+    "boosting_l2_regularization": 10.0,
+    "propensity_upper_caps": [
+      0.95,
+      0.99
+    ],
+    "selection_policy": "Fixed before inspecting results; all learners and split seeds reported. No hyperparameter search."
+  },
+  "primary_learner": "boosting",
+  "primary_seed": 20261214,
+  "omitted_fields_by_benchmark": {
+    "re74": [
+      "re74"
+    ],
+    "re75": [
+      "re75"
+    ],
+    "re74_re75": [
+      "re74",
+      "re75"
+    ]
+  },
+  "calibration": "In controls, cf_y = 1 - sigma2_full/sigma2_short and cf_d = 1 - nu2_short/nu2_full. Nu2 is the cross-fitted, orthogonal second moment of the trainee-to-control density ratio. Nonmonotone raw gain estimates are flagged. The benchmark fractions come from restoring the omitted variables to the reduced model and are then posed as hypothetical gains beyond the full model.",
+  "multipliers": "The benchmark ray is cf_y(k)=k*cf_y and cf_d(k)=k*cf_d. It is valid while cf_y(k)<=1 and cf_d(k)<1. point_multiple and ci_multiple use worst-case alignment |rho|=1. observed_alignment_* use the magnitude of the observed omission alignment and allow an adverse direction. Missing multipliers indicate unsupported calibration, zero usable alignment, or an unattainable threshold on that ray. rho_*_required can exceed 1, indicating that the zero threshold cannot be reached at the unscaled benchmark fractions.",
+  "uncertainty": "The lower and upper sensitivity bounds each have their own influence-function standard error, using the original iid-mixture variance convention and two-sided normal 95% critical value. The outer interval treats confounding strengths and alignment as fixed. Estimated benchmark calibration, split variation, and the original survey design are outside this interval.",
+  "scenario_grid": {
+    "outcome_and_weight_fraction_pairs": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.005,
+        0.005
+      ],
+      [
+        0.01,
+        0.01
+      ],
+      [
+        0.02,
+        0.02
+      ],
+      [
+        0.03,
+        0.03
+      ],
+      [
+        0.05,
+        0.05
+      ],
+      [
+        0.1,
+        0.1
+      ],
+      [
+        0.01,
+        0.05
+      ],
+      [
+        0.05,
+        0.01
+      ]
+    ],
+    "absolute_alignments": [
+      0.5,
+      1.0
+    ]
+  },
+  "reproduction_tolerance_dollars": 1e-06,
+  "max_abs_published_estimate_se_or_endpoint_difference": 2.2737367544323206e-13,
+  "python": "3.9.6",
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "input_sha256": {
+    "run_hidden_bias.py": "0479164d7b619e966caed48e7acb21be400a711cfe097335843b92845a651706",
+    "run_causal_ml.py": "06604bcac5eb7dba3c0e09c4596bbb47d8e59e10c5329825b2563828268ec3e9",
+    "labor_causal_ml/estimators.py": "436525c3927ffedbc29b49766dd685f98a3c69103c0dfaed18de083a4501a314",
+    "labor_causal_ml/att_sensitivity.py": "ee059a6aa7c9d3566a039d22bd087c639a02a6482bee479273927c3e04b0a2c7",
+    "labor_causal_ml/hidden_bias_report.py": "6105ab193ee5f42b38f0a485824cedc980540e567e6e04b2c5f76396d3d3cd8f",
+    "labor_causal_ml/data.py": "d00e11f00d254d7f6186ea2bbd370f1ce5c55e117736ee3335b7f692e0d08316",
+    "configs/causal_ml.json": "231773b27be094634172225024603344ba3026ef8f9b8d23111747f50605d250",
+    "reports/causal_ml/manifest.json": "d53d877151bd048472f7db881764bfb37816333221246daf4e41058089587c55",
+    "reports/causal_ml/estimates.csv": "1c368f73ac40588c07c7c3eac4d0a1c7c9a3f5695816de1d3a4b1e6006c84a6c"
+  }
+}

@@ -61,6 +61,10 @@ We compared the 260 randomized NSW controls with both surveys in 1978, using bot
 
 On the primary split, deleting ten survey controls at random moved the boosted-tree estimate by a median of $24 for CPS and $81 for PSID across 99 draws per survey. Run `python run_untreated.py` for the ranked deletions and `python run_untreated_random.py` for the random deletions. [Random-deletion results](reports/untreated/random/report.md)
 
+### Could hidden differences explain the $1,797 CPS estimate?
+
+We benchmarked unmeasured differences against 1974 and 1975 earnings together. Under the most adverse alignment, a hidden factor with about **4.2% of each of the two measured strengths** of prior earnings would allow a zero training gain. With the alignment magnitude observed for prior earnings, acting in the opposite direction, that threshold rises to **36.7%**. The two strengths describe how much the factor could change predictions of untreated earnings and the weights used to compare trainees with CPS controls. Run `python run_hidden_bias.py` to reproduce the results. [Sensitivity thresholds, figure, and assumptions](reports/hidden_bias/report.md)
+
 ## Test reliability
 
 With the same environment activated:
