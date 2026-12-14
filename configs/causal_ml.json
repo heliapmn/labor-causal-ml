@@ -1,0 +1,17 @@
+{
+  "outcome": "re78",
+  "covariates": ["age", "educ", "black", "hisp", "marr", "nodegree", "re74", "re75"],
+  "n_splits": 5,
+  "seeds": [20261214, 20261215, 20261216],
+  "primary_seed": 20261214,
+  "learners": ["ridge_logit", "boosting"],
+  "ridge_alpha": 10.0,
+  "logistic_C": 1.0,
+  "boosting_max_iter": 150,
+  "boosting_max_leaf_nodes": 7,
+  "boosting_min_samples_leaf": 30,
+  "boosting_learning_rate": 0.05,
+  "boosting_l2_regularization": 10.0,
+  "propensity_upper_caps": [0.95, 0.99],
+  "selection_policy": "Fixed before inspecting results; all learners and split seeds reported. No hyperparameter search."
+}

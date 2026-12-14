@@ -6,7 +6,7 @@ A research project on experimental benchmarking, overlap, and the reliability of
 
 ## Status
 
-First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The first milestone is available on GitHub. Observational estimation, simulations, and the full research report remain unfinished.
+First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. The experimental benchmark and a first cross-fitted, doubly robust ATT analysis using CPS controls are available on GitHub. Read the [causal ML results](reports/causal_ml/report.md) and [method explanation](docs/causal-ml-method.md). PSID comparisons, a large simulation study, and the full research report remain unfinished.
 
 Read [the benchmark report](reports/benchmark.md) and [the first lesson](docs/first-lesson.md).
 
@@ -16,12 +16,30 @@ Python 3.8 or newer is sufficient; no third-party packages are needed for this m
 
 ```bash
 python3 benchmark.py
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -p 'test_benchmark.py' -v
 ```
 
 The first command downloads and validates the documented Rdatasets copy, caches it under `data/raw/`, and generates `reports/benchmark.md`, `reports/benchmark.json`, `reports/balance.csv`, and `reports/run-manifest.json`. Subsequent runs use the cache. To supply an already downloaded copy, use `python3 benchmark.py --data /path/to/nsw_mixtape.csv`. All input paths are checked against the expected SHA-256 checksum; changed bytes require explicit review.
 
 The original NBER downloads were unavailable during setup. Provenance explicitly identifies the mirror; row-level equivalence to the original files has not been independently established. Raw data are excluded from Git. Five tests verify arithmetic, invariances, and invalid-input handling.
+
+## Run the causal ML analysis
+
+Use Python 3.9–3.12 (tested locally with Python 3.9.6). From the repository directory:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m unittest discover -s tests -v
+python run_causal_ml.py
+```
+
+The analysis downloads a checksum-verified CPS comparison sample and generates the [report and figures](reports/causal_ml/report.md), machine-readable estimates, diagnostics, sensitivity results, a fold audit, and a run manifest. It uses five folds, two fixed learner pairs, and three prespecified seeds. The primary effect target is the ATT, not a constant treatment coefficient or DiD.
+
+The 14 tests include exact double-robustness examples, influence-function checks, detection of training-row leakage, invalid-input rejection, and recovery of a known simulated effect. These are implementation checks, not a full simulation study of statistical performance. Individual predictions and raw data stay local under `data/` and are excluded from Git.
+
+To view this update in GitHub Desktop, choose **Fetch origin**, then **Pull origin** if offered. The report can be read directly on GitHub without running Python.
 
 ## Research question
 
