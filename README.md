@@ -51,6 +51,10 @@ The largest observed gap was $932. The regularized regression estimated a larger
 
 Run `python run_gap_inference.py` to reproduce the paired tests and `python run_gap_refits.py` to see how much the gaps move when the people are resampled and the models retrained. [Full-refit results](reports/gaps/refits/report.md)
 
+### Did the groups already differ before training?
+
+Future trainees earned $11 less on average than randomized controls during the pre-training earnings period. After adjustment for two historical demographic indicators, boosted trees found that trainees already earned about $9,677 less than CPS controls and $13,300 less than PSID controls. Including four more demographics narrowed both gaps. The original 1978 model also used prior earnings, so this placebo cannot quantify the bias in its $1,797 estimate. Run `python run_placebo.py` to reproduce the analysis. [Placebo results, intervals and data timing](reports/placebo/report.md)
+
 ## Test reliability
 
 With the same environment activated:

@@ -1,0 +1,207 @@
+{
+  "run_at_utc": "2026-12-14T21:51:47.003758+00:00",
+  "outcome": "re74",
+  "units": "Annual earnings in 1982 US dollars",
+  "earnings_window": "The historical NSW re74 field represents months 13\u201324 before assignment. The CPS and PSID comparison fields represent calendar-year 1974 earnings.",
+  "target": "Pre-training earnings difference between future NSW trainees and a comparison group.",
+  "primary_specification": "stable_indicators",
+  "features_by_specification": {
+    "stable_indicators": [
+      "black",
+      "hisp"
+    ],
+    "all_demographics": [
+      "age",
+      "educ",
+      "black",
+      "hisp",
+      "marr",
+      "nodegree"
+    ]
+  },
+  "design": "Exploratory negative-control outcome. The primary specification uses two historical demographic indicators. The secondary analysis additionally uses age, education, marital status and degree status as recorded at baseline. Their exact 1974 values are unverified. No earnings are used as predictors. NSW controls enter only the experimental comparator.",
+  "primary_seed": 20261214,
+  "fit_settings": {
+    "n_splits": 5,
+    "seeds": [
+      20261214,
+      20261215,
+      20261216
+    ],
+    "primary_seed": 20261214,
+    "learners": [
+      "ridge_logit",
+      "boosting"
+    ],
+    "ridge_alpha": 10.0,
+    "logistic_C": 1.0,
+    "boosting_max_iter": 150,
+    "boosting_max_leaf_nodes": 7,
+    "boosting_min_samples_leaf": 30,
+    "boosting_learning_rate": 0.05,
+    "boosting_l2_regularization": 10.0
+  },
+  "sources": [
+    {
+      "source": "nsw_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv",
+      "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+      "retrieved_at_utc": "2026-12-14T14:23:22.099319+00:00",
+      "rows": 445,
+      "treated": 185,
+      "duplicate_numeric_rows_retained": 15
+    },
+    {
+      "source": "cps_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/cps_mixtape.csv",
+      "sha256": "e357e728bfefa729ff880377aca072aa01563a4b412d956dcf70f2539446cdf5",
+      "retrieved_at_utc": "2026-12-14T19:48:57.334499+00:00",
+      "rows": 15992,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 1716
+    },
+    {
+      "source": "DAAG::psid1",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/cc03c29690889dbe83089f5206e2422db8c3f71f/csv/DAAG/psid1.csv",
+      "documentation_url": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/psid1.html",
+      "original_study_data_page": "https://users.nber.org/~rdehejia/nswdata.html",
+      "sha256": "e66261aba97aec4bb67950efb4af49f9cd31444beeaab9a5c5150f69c19770f3",
+      "retrieved_at_utc": "2026-12-14T20:27:32.697242+00:00",
+      "rows": 2490,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 154,
+      "aliases": {
+        "trt": "treat",
+        "nodeg": "nodegree"
+      }
+    }
+  ],
+  "counts": {
+    "NSW_trainees": 185,
+    "NSW_controls": 260,
+    "CPS1_controls": 15992,
+    "PSID1_controls": 2490
+  },
+  "inference": "All estimates use the same trainees. Standard errors condition on the sizes of four independent source groups. Level intervals and p-values are pointwise normal approximations against zero. Each specification and split has a separate family of six paired source gaps with simultaneous 95% intervals and adjusted p-values. Additional splits and the all-demographics specification are sensitivity checks. Inference assumes independent people within source and omits survey clustering.",
+  "inference_by_specification_and_split": {
+    "stable_indicators": {
+      "20261214": {
+        "method": "source-stratified Gaussian influence-function multiplier",
+        "multiplier_seed": 20261214,
+        "multiplier_draws": 100000,
+        "alpha": 0.05,
+        "joint_max_t_critical": 2.3323689284648985,
+        "contrasts_in_family": 6,
+        "studentized_contrasts": 6,
+        "source_counts": {
+          "NSW trainees": 185,
+          "NSW controls": 260,
+          "CPS1": 15992,
+          "PSID1": 2490
+        },
+        "global_max_test_p_value": 9.99990000099999e-06
+      },
+      "20261215": {
+        "method": "source-stratified Gaussian influence-function multiplier",
+        "multiplier_seed": 20261214,
+        "multiplier_draws": 100000,
+        "alpha": 0.05,
+        "joint_max_t_critical": 2.331970702191441,
+        "contrasts_in_family": 6,
+        "studentized_contrasts": 6,
+        "source_counts": {
+          "NSW trainees": 185,
+          "NSW controls": 260,
+          "CPS1": 15992,
+          "PSID1": 2490
+        },
+        "global_max_test_p_value": 9.99990000099999e-06
+      },
+      "20261216": {
+        "method": "source-stratified Gaussian influence-function multiplier",
+        "multiplier_seed": 20261214,
+        "multiplier_draws": 100000,
+        "alpha": 0.05,
+        "joint_max_t_critical": 2.3321733650547833,
+        "contrasts_in_family": 6,
+        "studentized_contrasts": 6,
+        "source_counts": {
+          "NSW trainees": 185,
+          "NSW controls": 260,
+          "CPS1": 15992,
+          "PSID1": 2490
+        },
+        "global_max_test_p_value": 9.99990000099999e-06
+      }
+    },
+    "all_demographics": {
+      "20261214": {
+        "method": "source-stratified Gaussian influence-function multiplier",
+        "multiplier_seed": 20261214,
+        "multiplier_draws": 100000,
+        "alpha": 0.05,
+        "joint_max_t_critical": 2.5021547980818575,
+        "contrasts_in_family": 6,
+        "studentized_contrasts": 6,
+        "source_counts": {
+          "NSW trainees": 185,
+          "NSW controls": 260,
+          "CPS1": 15992,
+          "PSID1": 2490
+        },
+        "global_max_test_p_value": 9.99990000099999e-06
+      },
+      "20261215": {
+        "method": "source-stratified Gaussian influence-function multiplier",
+        "multiplier_seed": 20261214,
+        "multiplier_draws": 100000,
+        "alpha": 0.05,
+        "joint_max_t_critical": 2.499387452559549,
+        "contrasts_in_family": 6,
+        "studentized_contrasts": 6,
+        "source_counts": {
+          "NSW trainees": 185,
+          "NSW controls": 260,
+          "CPS1": 15992,
+          "PSID1": 2490
+        },
+        "global_max_test_p_value": 9.99990000099999e-06
+      },
+      "20261216": {
+        "method": "source-stratified Gaussian influence-function multiplier",
+        "multiplier_seed": 20261214,
+        "multiplier_draws": 100000,
+        "alpha": 0.05,
+        "joint_max_t_critical": 2.498499571811136,
+        "contrasts_in_family": 6,
+        "studentized_contrasts": 6,
+        "source_counts": {
+          "NSW trainees": 185,
+          "NSW controls": 260,
+          "CPS1": 15992,
+          "PSID1": 2490
+        },
+        "global_max_test_p_value": 9.99990000099999e-06
+      }
+    }
+  },
+  "python": "3.9.6",
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "input_sha256": {
+    "run_placebo.py": "dd2c025965ad412a4a5fb20a263004eb7052bc9a18ff0cc3ba0f3f38d10021b3",
+    "run_gap_inference.py": "cf71c86d072e7f00de522022a5a0909dab8a81309afaa6f4553ebce09d2915de",
+    "run_causal_ml.py": "06604bcac5eb7dba3c0e09c4596bbb47d8e59e10c5329825b2563828268ec3e9",
+    "configs/causal_ml.json": "231773b27be094634172225024603344ba3026ef8f9b8d23111747f50605d250",
+    "labor_causal_ml/data.py": "d00e11f00d254d7f6186ea2bbd370f1ce5c55e117736ee3335b7f692e0d08316",
+    "labor_causal_ml/psid_data.py": "781a66ec00b16a13051d280a60388916fe6faf783b89acc10dfdd94315248baf",
+    "labor_causal_ml/estimators.py": "afd8d3944ba71a2d3bd4be143da95bba14b7ef61883120efd250b5052adf699f",
+    "labor_causal_ml/gap_inference.py": "78e3f61eeb2c15ce5cc17c8a5ca50540fc9e40f6d1cdd2848df423b9dc121e3c",
+    "labor_causal_ml/placebo_report.py": "ca39b60263853a37454079870d23154f356bcefc002777bbe0742ff83d3f7ed1"
+  }
+}
