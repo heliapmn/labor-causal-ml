@@ -1,0 +1,5 @@
+sample,learner,n_splits,unique_controls,common_to_all_splits
+CPS1,ridge_logit,3,17,3
+CPS1,boosting,3,11,8
+PSID1,ridge_logit,3,12,8
+PSID1,boosting,3,13,7

@@ -1,0 +1,21 @@
+{
+  "primary_split": 20261214,
+  "random_seed": 2601978,
+  "survey_rng_indices": {
+    "CPS1": 0,
+    "PSID1": 1
+  },
+  "draws_per_survey": 99,
+  "controls_removed": 10,
+  "completed_refits": 396,
+  "rng": "NumPy default_rng([random_seed, survey_rng_index, zero_based_draw_id]), choice without replacement.",
+  "reference": "Compare the magnitude of the top-ten refit change with absolute random-deletion changes in the same survey and learner.",
+  "input_sha256": {
+    "run_untreated_random.py": "eb2fbcf9a815ea4e3a39e2ce599ea5fc6b159ef5f87b3c23221962298d097c43",
+    "run_untreated.py": "de515af1ebec235c3e0c95e9156048559df51b12fefed75bc48950f05c3fc8d3",
+    "run_causal_ml.py": "06604bcac5eb7dba3c0e09c4596bbb47d8e59e10c5329825b2563828268ec3e9",
+    "labor_causal_ml/estimators.py": "436525c3927ffedbc29b49766dd685f98a3c69103c0dfaed18de083a4501a314",
+    "configs/causal_ml.json": "231773b27be094634172225024603344ba3026ef8f9b8d23111747f50605d250",
+    "reports/untreated/deletions.csv": "db09e524e9ed245d9370d5339b07dee3b533e980413da9434e772d8f5661cc45"
+  }
+}

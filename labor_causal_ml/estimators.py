@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.stats import norm
 from sklearn.base import clone
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import PredefinedSplit, StratifiedKFold
 
 
 def _vectors(y, d, m0, e):
@@ -40,11 +40,12 @@ def att_score(y, d, m0, e):
     return result, influence
 
 
-def crossfit(x, y, d, outcome_model, propensity_model, n_splits=5, seed=20261214):
+def crossfit(x, y, d, outcome_model, propensity_model, n_splits=5, seed=20261214, *, fold_ids=None):
     """Fit m0 on training controls and e on all training rows; predict held-out rows.
 
     Pass preprocessing as part of each sklearn pipeline so it is fit inside folds.
     Hyperparameters are fixed by the caller; no tuning on held-out outcomes.
+    Pass original fold IDs for retained rows to preserve assignment in deletion refits.
     """
     x, y, d = np.asarray(x, dtype=float), np.asarray(y, dtype=float), np.asarray(d, dtype=float)
     if x.ndim != 2 or y.ndim != 1 or d.ndim != 1 or not (len(x) == len(y) == len(d)):
@@ -56,7 +57,14 @@ def crossfit(x, y, d, outcome_model, propensity_model, n_splits=5, seed=20261214
     m0, e = np.full(len(y), np.nan), np.full(len(y), np.nan)
     folds, visits = np.full(len(y), -1), np.zeros(len(y), dtype=int)
     audit = []
-    splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    if fold_ids is None:
+        splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    else:
+        fold_ids = np.asarray(fold_ids)
+        if (fold_ids.shape != y.shape or not np.issubdtype(fold_ids.dtype, np.integer)
+                or not np.array_equal(np.unique(fold_ids), np.arange(n_splits))):
+            raise ValueError('Fold IDs must assign every row to one of the specified folds')
+        splitter = PredefinedSplit(fold_ids)
     for k, (train, test) in enumerate(splitter.split(x, d)):
         if np.intersect1d(train, test).size:
             raise RuntimeError('Training and held-out rows overlap')

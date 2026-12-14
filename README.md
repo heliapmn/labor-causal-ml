@@ -55,6 +55,12 @@ Run `python run_gap_inference.py` to reproduce the paired tests and `python run_
 
 Future trainees earned $11 less on average than randomized controls during the pre-training earnings period. After adjustment for two historical demographic indicators, boosted trees found that trainees already earned about $9,677 less than CPS controls and $13,300 less than PSID controls. Including four more demographics narrowed both gaps. The original 1978 model also used prior earnings, so this placebo cannot quantify the bias in its $1,797 estimate. Run `python run_placebo.py` to reproduce the analysis. [Placebo results, intervals and data timing](reports/placebo/report.md)
 
+### Can the full model reproduce earnings for people who went without training?
+
+We compared the 260 randomized NSW controls with both surveys in 1978, using both years of prior earnings. All 12 full-sample intervals included zero. Removing the ten highest-weighted PSID controls reversed the estimated gap for both models on every split. On the primary split, the boosted-tree estimate moved from +$180 to −$1,366 with PSID and from −$464 to −$317 with CPS. [Untreated comparison, all three splits and influence plot](reports/untreated/report.md)
+
+On the primary split, deleting ten survey controls at random moved the boosted-tree estimate by a median of $24 for CPS and $81 for PSID across 99 draws per survey. Run `python run_untreated.py` for the ranked deletions and `python run_untreated_random.py` for the random deletions. [Random-deletion results](reports/untreated/random/report.md)
+
 ## Test reliability
 
 With the same environment activated:

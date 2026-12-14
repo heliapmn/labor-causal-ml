@@ -1,0 +1,119 @@
+{
+  "run_at_utc": "2026-12-14T22:22:22.711178+00:00",
+  "outcome": "re78",
+  "units": "1978 annual earnings in 1982 US dollars",
+  "target": "Mean earnings of 260 untreated NSW controls minus survey earnings adjusted to their covariates.",
+  "membership": "All actual treatment indicators equal zero. A separate NSW-control indicator is one for the target sample and zero for the survey sample. All original trainees are excluded.",
+  "counts": [
+    {
+      "sample": "CPS1",
+      "n_nsw": 260,
+      "n_survey": 15992
+    },
+    {
+      "sample": "PSID1",
+      "n_nsw": 260,
+      "n_survey": 2490
+    }
+  ],
+  "primary_seed": 20261214,
+  "config": {
+    "outcome": "re78",
+    "covariates": [
+      "age",
+      "educ",
+      "black",
+      "hisp",
+      "marr",
+      "nodegree",
+      "re74",
+      "re75"
+    ],
+    "n_splits": 5,
+    "seeds": [
+      20261214,
+      20261215,
+      20261216
+    ],
+    "primary_seed": 20261214,
+    "learners": [
+      "ridge_logit",
+      "boosting"
+    ],
+    "ridge_alpha": 10.0,
+    "logistic_C": 1.0,
+    "boosting_max_iter": 150,
+    "boosting_max_leaf_nodes": 7,
+    "boosting_min_samples_leaf": 30,
+    "boosting_learning_rate": 0.05,
+    "boosting_l2_regularization": 10.0,
+    "propensity_upper_caps": [
+      0.95,
+      0.99
+    ],
+    "selection_policy": "Fixed before inspecting results; all learners and split seeds reported. No hyperparameter search."
+  },
+  "sources": [
+    {
+      "source": "nsw_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv",
+      "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+      "retrieved_at_utc": "2026-12-14T14:23:22.099319+00:00",
+      "rows": 445,
+      "treated": 185,
+      "duplicate_numeric_rows_retained": 15
+    },
+    {
+      "source": "cps_mixtape",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/cps_mixtape.csv",
+      "sha256": "e357e728bfefa729ff880377aca072aa01563a4b412d956dcf70f2539446cdf5",
+      "retrieved_at_utc": "2026-12-14T19:48:57.334499+00:00",
+      "rows": 15992,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 1716
+    },
+    {
+      "source": "DAAG::psid1",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/cc03c29690889dbe83089f5206e2422db8c3f71f/csv/DAAG/psid1.csv",
+      "documentation_url": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/psid1.html",
+      "original_study_data_page": "https://users.nber.org/~rdehejia/nswdata.html",
+      "sha256": "e66261aba97aec4bb67950efb4af49f9cd31444beeaab9a5c5150f69c19770f3",
+      "retrieved_at_utc": "2026-12-14T20:27:32.697242+00:00",
+      "rows": 2490,
+      "treated": 0,
+      "duplicate_numeric_rows_retained": 154,
+      "aliases": {
+        "trt": "treat",
+        "nodeg": "nodegree"
+      }
+    }
+  ],
+  "inference": "Unnormalized cross-fitted doubly robust ATT score applied to source membership. Conditional on source sizes, sum the empirical within-source variances of the per-row influence contributions times the corresponding source counts. Pointwise 95% normal intervals assume independent people within and between target and survey. There is no adjustment for multiple estimates or the original survey design. The three splits reuse the same people.",
+  "deletions": {
+    "counts": [
+      1,
+      5,
+      10
+    ],
+    "design": "Rank original survey rows by descending held-out membership odds for each source, split and learner. Resolve ties by original survey row order. Delete the first k of that fixed ranking. When the cutoff splits an exact tie, also refit every alternative subset of tied rows in cutoff_ties.csv. Choice 1 uses the original row order. Refit both learners, including preprocessing, preserving the original fold of each remaining row. Also recompute the score after deletion holding original predictions fixed. The share is the fraction of total original survey odds carried by the deleted rows. Refits are descriptive sensitivities to data-dependent deletions."
+  },
+  "python": "3.9.6",
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "input_sha256": {
+    "run_untreated.py": "de515af1ebec235c3e0c95e9156048559df51b12fefed75bc48950f05c3fc8d3",
+    "run_gap_inference.py": "cf71c86d072e7f00de522022a5a0909dab8a81309afaa6f4553ebce09d2915de",
+    "run_causal_ml.py": "06604bcac5eb7dba3c0e09c4596bbb47d8e59e10c5329825b2563828268ec3e9",
+    "configs/causal_ml.json": "231773b27be094634172225024603344ba3026ef8f9b8d23111747f50605d250",
+    "configs/reliability.json": "5baf7eb031d9040a88b727c0d3926014e738ebdc16e9b33227c1fec09048380e",
+    "labor_causal_ml/data.py": "d00e11f00d254d7f6186ea2bbd370f1ce5c55e117736ee3335b7f692e0d08316",
+    "labor_causal_ml/estimators.py": "436525c3927ffedbc29b49766dd685f98a3c69103c0dfaed18de083a4501a314",
+    "labor_causal_ml/psid_data.py": "781a66ec00b16a13051d280a60388916fe6faf783b89acc10dfdd94315248baf",
+    "labor_causal_ml/untreated_report.py": "fac970b9b0688e9db304f9ba99b7e88cbebee205b78a41d51434076bd7fc757f"
+  }
+}
