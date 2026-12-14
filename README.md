@@ -1,0 +1,51 @@
+# Labor Causal ML
+
+**When can machine learning support credible job-training policy?**
+
+A research project on experimental benchmarking, overlap, and the reliability of causal machine learning in labor economics.
+
+## Status
+
+First experimental benchmark completed on 14 December 2026. The 445-person Dehejia–Wahba sample yields a treatment-control mean earnings difference of $1,794.34, with an approximate 95% normal interval of [$479.21, $3,109.47] in the source's historical dollar units. This is an uncertain experimental benchmark, not a result from machine learning. Observational estimation, simulations, the full research report, and GitHub publication remain unfinished.
+
+Read [the benchmark report](reports/benchmark.md) and [the first lesson](docs/first-lesson.md).
+
+## Run the first milestone
+
+Python 3.8 or newer is sufficient; no third-party packages are needed for this milestone. From this repository's directory:
+
+```bash
+python3 benchmark.py
+python3 -m unittest discover -s tests -v
+```
+
+The first command downloads and validates the documented Rdatasets copy, caches it under `data/raw/`, and generates `reports/benchmark.md`, `reports/benchmark.json`, `reports/balance.csv`, and `reports/run-manifest.json`. Subsequent runs use the cache. To supply an already downloaded copy, use `python3 benchmark.py --data /path/to/nsw_mixtape.csv`. All input paths are checked against the expected SHA-256 checksum; changed bytes require explicit review.
+
+The original NBER downloads were unavailable during setup. Provenance explicitly identifies the mirror; row-level equivalence to the original files has not been independently established. Raw data are excluded from Git. Five tests verify arithmetic, invariances, and invalid-input handling.
+
+## Research question
+
+How sensitive are cross-fitted, doubly robust estimates of job-training effects on earnings to the choice of observational comparison group and the degree of covariate overlap?
+
+The initial application uses the National Supported Work (NSW) experiment and its historical CPS and PSID comparison samples. This is a replication and extension, not a claim of a new method. The distinctive proposed deliverable is a systematic reliability study joining empirical benchmarking with simulations in which causal truth is known.
+
+## Planned deliverables
+
+- A reproducible Python package with data validation and a command-line analysis pipeline.
+- An experimental benchmark and explicitly aligned observational estimands.
+- Conventional and machine-learning estimates with uncertainty and overlap diagnostics.
+- A simulation study separating weak overlap, model misspecification, and unobserved confounding.
+- A research report with methods, results, limitations, and a literature discussion.
+- Clear figures and an accessible walkthrough that explains the economic and statistical choices.
+
+See [the research protocol](docs/research-protocol.md) for the analysis specification and decision gates.
+
+## Primary references
+
+- [NSW and comparison data, Rajeev Dehejia](https://users.nber.org/~rdehejia/nswdata.html).
+- [Chernozhukov et al., Double/Debiased Machine Learning for Treatment and Structural Parameters](https://www.nber.org/papers/w23564).
+- [Athey, Tibshirani, and Wager, Generalized Random Forests](https://www.gsb.stanford.edu/faculty-research/publications/generalized-random-forests).
+
+## Reproducibility policy
+
+Record source URLs, retrieval dates, checksums, software versions, seeds, and analysis settings. Keep raw downloads separate from derived data. Publish download instructions rather than assuming permission to redistribute source data. Do not select specifications based on closeness to the experimental estimate.
